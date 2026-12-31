@@ -17,6 +17,8 @@ export class MeshBuilder {
   constructor(private one = false) {}
   /** Tryb bliski: zaokrąglone krawędzie brył i gładsze rury. */
   fine = false;
+  /** Okna domów mieszkalnych dostają firanki i rolety; w sklepach i kościołach zostaje czyste szkło. */
+  firanki = false;
   /** Tryb daleki: pomija elementy cieńsze niż tyle metrów oraz siatki. */
   min = 0;
   /** Wymusza kawałek dla całego obiektu, żeby nie był dzielony między siatki. */
@@ -47,7 +49,9 @@ export class MeshBuilder {
       const w = [p[0] - a[0], p[1] - a[1], p[2] - a[2]], u = w[0]! * ex[0]! + w[1]! * ex[1]! + w[2]! * ex[2]!;
       return [uv0[0] + u, uv0[1] + Math.sqrt(Math.max(0, w[0]! ** 2 + w[1]! ** 2 + w[2]! ** 2 - u * u))];
     };
-    const [A, B, C, D] = [uvOf(a), uvOf(b), uvOf(c), uvOf(d)];
+    let [A, B, C, D] = [uvOf(a), uvOf(b), uvOf(c), uvOf(d)];
+    // Szyba bez własnej barwy: UV 0–1 na całe okno, a odcień szarości jest numerem wystroju (firanka, roleta, pokój) dla shadera.
+    if (mat === 'szyba' && color === '#ffffff') { [A, B, C, D] = [[0, 0], [1, 0], [1, 1], [0, 1]]; if (!this.firanki) color = '#dbe3e8'; else { const q = Math.sin(Math.floor(a[0] / 2.4) * 12.9 + Math.floor(a[1] / 1.6) * 78.2 + Math.floor(a[2] / 2.4) * 37.7) * 43758.5, g = (191 + Math.floor((q - Math.floor(q)) * 64)).toString(16); color = `#${g}${g}${g}`; } }
     this.tri(mat, a, b, c, A, B, C, color); this.tri(mat, a, c, d, A, C, D, color);
   }
   /** Prostopadłościan: środek podstawy, wymiary, obrót wokół Y. */

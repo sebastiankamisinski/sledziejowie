@@ -120,6 +120,7 @@ export function buildHouse(h: House, b: MeshBuilder, H: HeightFn, atlas: Atlas, 
   const cover = (o.dach?.pokrycie ?? o.pokrycie ?? (aux ? 'blacha' : R() < 0.75 ? 'dachowka' : 'blacha')) === 'blacha' ? 'blacha' : 'dachowka';
   const base = ground + (o.podloga ?? 0.35), trim0 = R() < 0.55 ? '#efefec' : R() < 0.6 ? '#3d4144' : '#5a3c28', trim = o.rama ?? trim0, band0 = !aux && !big && R() < 0.55 ? (R() < 0.6 ? '#f3efe6' : '#a89a86') : null, band = o.front ? null : band0, balcony = o.balkon ?? (!o.pietra && !aux && !big && R() < 0.75), gut0 = pick(['#5b3a2c', '#4a4a4a', '#8a8d8f', '#5b3a2c']), gut = o.rynna ?? gut0;
   b.at(cx, -cy);
+  b.firanki = !aux && !big;
 
   // Bryły dachu
   let parts: Part[];
@@ -375,7 +376,7 @@ function opening(b: MeshBuilder, P: (a: number, z: number, out?: number) => V3, 
   if (b.fine && !dom) for (let i = 1; i < n; i++) { const h = P(w.u0 + (W * i) / n, w.z0 + H * 0.45, d + 0.085), g = P(w.u0 + (W * i) / n, w.z0 + H * 0.45 - 0.11, d + 0.095); b.tube('plastik', h, g, 0.009, 0.007, 8, '#e8e8e4'); }
   for (let i = 1; i < n; i++) r3('plastik', w.u0 + (W * i) / n - f * 0.7, w.u0 + (W * i) / n + f * 0.7, w.z0, w.z1, d + 0.055, c);
   if (dom) { q('plastik', w.u0, w.u1, w.z0, w.z0 + 0.35, d + 0.052, c); q('plastik', w.u0, w.u1, w.z0 + 1.15, w.z0 + 1.22, d + 0.053, c); }
-  const shade = 0.75 + R() * 0.25, g = `rgb(${shade * 255 | 0},${shade * 255 | 0},${shade * 255 | 0})`;
+  const shade = 0.75 + R() * 0.25, g = W > 2.2 || dom ? '#dbe3e8' : `rgb(${shade * 255 | 0},${shade * 255 | 0},${shade * 255 | 0})`;
   for (let i = 0; i < n; i++) { const a0 = w.u0 + (W * i) / n, a1 = a0 + W / n, ua = dom ? 0.35 : i / n, ub = dom ? 0.65 : (i + 1) / n, u: [number, number][] = [[ua, 0], [ub, 0], [ub, 1], [ua, 1]], A = P(a0, w.z0, d), B = P(a1, w.z0, d), C = P(a1, w.z1, d), D = P(a0, w.z1, d); b.tri('szyba', A, B, C, u[0]!, u[1]!, u[2]!, g); b.tri('szyba', A, C, D, u[0]!, u[2]!, u[3]!, g); }
   if (!w.door && b.fine) b.listwa('plastik', (a, z, u) => P(a, z, u), w.u0 - 0.06, w.u1 + 0.06, w.z0 - 0.045, w.z0 + 0.012, 0, 0.085, '#d5d2ca');
   if (!w.door) { b.quad('plastik', P(w.u0 - 0.06, w.z0 - 0.04, 0.07), P(w.u1 + 0.06, w.z0 - 0.04, 0.07), P(w.u1 + 0.06, w.z0, 0.07), P(w.u0 - 0.06, w.z0, 0.07), '#cfccc4'); b.quad('plastik', P(w.u0 - 0.06, w.z0, 0.07), P(w.u1 + 0.06, w.z0, 0.07), P(w.u1 + 0.06, w.z0 + 0.02, d + 0.05), P(w.u0 - 0.06, w.z0 + 0.02, d + 0.05), '#d5d2ca'); }

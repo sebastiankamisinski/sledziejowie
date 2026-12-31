@@ -83,7 +83,7 @@ export class Generator {
 
   cell(i: number, j: number, lvl: 1 | 2 | 3): CellMsg {
     const { H, surf, d } = this.w, b = new MeshBuilder(true), col = new Colliders(); col.log = []; b.fine = lvl === 3;
-    for (const h of this.byCell.get(cellKey(i, j)) ?? []) { const c = h.ring[0]!, e = this.plots.near(c, false), road: Pt[] = e ? [e.a, e.b] : this.road(c); buildHouse(h, b, H, this.atlas, road, lvl > 1, lvl === 1); col.poly([...h.ring, h.ring[0]!]); }
+    for (const h of this.byCell.get(cellKey(i, j)) ?? []) { const c = h.ring[0]!, e = this.plots.near(c, false), road: Pt[] = e ? [e.a, e.b] : this.road(c); buildHouse(h, b, H, this.atlas, road, lvl > 1, lvl === 1); b.firanki = false; col.poly([...h.ring, h.ring[0]!]); }
     for (const k of KAPLICZKI) if (Math.floor(k.p[0] / CELL) === i && Math.floor(k.p[1] / CELL) === j && (lvl > 1 || k.typ === 'dom')) buildKapliczka(k, b, H, lvl > 1 ? col : null);
     for (const a of AUTOMATY) if (Math.floor(a.p[0] / CELL) === i && Math.floor(a.p[1] / CELL) === j) buildAutomat(a, b, H, this.atlas, lvl > 1 ? col : null);
     if (lvl === 1) this.daleko(i, j, b);

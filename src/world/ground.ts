@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { MeshBuilder, V3 } from '../core/mesh';
 import type { HeightFn } from './terrain';
 import type { Textures } from './textures';
+import { KOSTKA } from './materials';
 import type { Surfaces } from './surfaces';
 
 /** Bliskie podłoże: kafle 64 m z dokładną maską, wczytywane wokół rowerzysty. Dalekie: bloki 256 m ze wspólną maską całej okolicy. */
@@ -22,6 +23,7 @@ export function groundMaterial(t: Textures, own: GroundUniforms, shared: Shared,
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vW; uniform sampler2D uMask,uPaint,uMacro,uA,uAn,uP,uPn,uG,uGn,uZ,uLand,uAct; uniform vec4 uRect; vec4 gN; float gR;
+      ${near ? KOSTKA : ''}
       // Gładkie (B-sklejane) próbkowanie masek z bliska: krawędzie jezdni i linie bez schodków.
       vec3 gladko(sampler2D t,vec2 uv){vec2 s=vec2(textureSize(t,0)),p=uv*s-.5,f=fract(p);p-=f;vec2 f2=f*f,f3=f2*f,w0=(1.-3.*f+3.*f2-f3)/6.,w1=(4.-6.*f2+3.*f3)/6.,w3=f3/6.,w2=1.-w0-w1-w3,g0=w0+w1,g1=w2+w3,a=(p-.5+w1/g0)/s,b=(p+1.5+w3/g1)/s;return mix(mix(textureLod(t,b,0.).rgb,textureLod(t,vec2(a.x,b.y),0.).rgb,g0.x),mix(textureLod(t,vec2(b.x,a.y),0.).rgb,textureLod(t,a,0.).rgb,g0.x),g0.y);}`)
       .replace('#include <map_fragment>', `
@@ -32,7 +34,7 @@ export function groundMaterial(t: Textures, own: GroundUniforms, shared: Shared,
       vec3 k=inside?texture2D(uMask,mu).rgb:vec3(0.), pt=${near ? 'texture2D(uPaint,mu).rgb' : 'vec3(0.)'}, mac=texture2D(uMacro,w/60.).rgb, mac2=texture2D(uMacro,w/17.+.37).rgb;
       ${near ? 'if(length(vViewPosition)<16.){k=gladko(uMask,mu);pt=gladko(uPaint,mu);}' : ''}
       vec3 ld=inside?texture2D(uLand,(w-vec2(${R.x0}.,${R.y0}.))/vec2(${R.x1 - R.x0}.,${R.y1 - R.y0}.)).rgb:vec3(0.);
-      ${near ? 'k.r=smoothstep(.42-(mac2.b-.5)*.3,.58-(mac2.b-.5)*.3,k.r);k.g=smoothstep(.44,.56,k.g);k.b=smoothstep(.35-(mac2.b-.5)*.5,.65,k.b);' : ''}
+      ${near ? 'float zd=(texture2D(uG,w/1.1+.4).g-.33)*.5*smoothstep(30.,8.,length(vViewPosition))*smoothstep(.95,.65,k.r+k.g+k.b); k.r=smoothstep(.42-(mac2.b-.5)*.3+zd,.58-(mac2.b-.5)*.3+zd,k.r);k.g=smoothstep(.44+zd,.56+zd,k.g);k.b=smoothstep(.35-(mac2.b-.5)*.5,.65,k.b);' : ''}
       vec3 grass=texture2D(uG,w/2.5).rgb; vec3 g2=texture2D(uG,w/7.3+.21).rgb; grass=mix(grass,g2,.35);
       vec3 mac3=texture2D(uMacro,w/6.3+.61).rgb;
       grass*=mix(vec3(.74,.82,.74),vec3(1.24,1.10,1.02),smoothstep(.3,.7,mac.r)); grass*=.70+.56*mac2.g;
@@ -52,9 +54,15 @@ export function groundMaterial(t: Textures, own: GroundUniforms, shared: Shared,
       // Farba: biała (R), czerwona (G); obie naraz oznaczają sztuczną murawę.
       asf=mix(asf,red,rp*(1.-wp)*mix(worn,1.,.5)*.92); asf=mix(asf,white*(.88+.12*mac2.g),wp*(1.-rp)*.94); asf=mix(asf,vec3(.10,.17,.085)*(.8+.4*mac2.g)*(.9+.2*aN.a),wp*rp);
       vec3 pav=texture2D(uP,w/1.6).rgb; pav*=mix(vec3(.86,.85,.82),vec3(.93,.50,.42),rp)*(.74+.42*mac2.g)*(.86+.28*texture2D(uMacro,w/5.1+.13).b);
+      ${near ? 'if(k.g>.003) pav=kostka(pav,w/1.6,mac2.rgb,mac3.rgb,vd);' : ''}
       vec3 zw=texture2D(uZ,w/1.5).rgb*(.8+.35*mac2.r);
       float ga=clamp(1.-k.r-k.g-k.b,0.,1.);
       ${near ? 'float edge=ga*smoothstep(.01,.4,texture2D(uMask,mu,3.).r); grass=mix(grass,zw*.86,edge*smoothstep(.25,.6,mac2.b+.25)*.8);' : ''}
+      ${near ? `// Styk kostki z trawą: pas ziemi i przydeptanej darni po jednej stronie, zapiaszczone i omszałe brzegi po drugiej.
+      { vec2 sm=texture2D(uMask,mu,2.5).rg; float sg=sm.g, bj=1.-smoothstep(.04,.25,sm.r), zi=ga*smoothstep(.03,.42,sg)*(.45+.75*mac3.g); grass=mix(grass,vec3(.17,.135,.085)*(.7+.7*texture2D(uZ,w/.9).g),clamp(zi,0.,1.)*.75*bj);
+        float br=k.g*(1.-smoothstep(.45,.95,sg)); pav=mix(pav,pav*vec3(.62,.63,.50),br*.8*bj*(.5+.8*mac3.b)); }
+      // Kwiatki białej koniczyny i mleczu w bliskiej darni.
+      if(vd<16.&&ga>.6){ vec2 kc=w*3.4,ki=floor(kc),kp=vec2(ls(ki+3.),ls(ki+17.))*.8+.1; float kl=ls(ki+51.),kd=length(fract(kc)-kp); float jest=step(1.-.55*smoothstep(.42,.66,mac2.g),kl)*smoothstep(16.,9.,vd); grass=mix(grass,ls(ki+5.)<.82?vec3(.62,.62,.54):vec3(.70,.50,.04),jest*smoothstep(.05,.03,kd)); }` : ''}
       ${near ? 'grass=mix(grass,vec3(.72,.73,.66),smoothstep(.35,.7,pt.r)*(1.-pt.g)*.72);' : ''}
       grass=mix(grass,vec3(.045,.06,.05),wa);
       vec3 c=grass*ga+asf*k.r+pav*k.g+zw*k.b;
@@ -96,14 +104,15 @@ export function buildWalks(walks: Surfaces['walks'], H: HeightFn, b: MeshBuilder
     const W = Math.hypot(w.left[0]![0] - w.right[0]![0], w.left[0]![1] - w.right[0]![1]), kb = 0.15 / W;
     const strip = (mat: string, i: number, t0: number, t1: number, d0: number, d1: number, col: string, wx = true) => {
       const a = P(mix(i, t0), w.h[i]! + d0), q = P(mix(i, t1), w.h[i]! + d1), c = P(mix(i + 1, t1), w.h[i + 1]! + d1), e = P(mix(i + 1, t0), w.h[i + 1]! + d0);
-      const uv = (v: V3): [number, number] => (wx ? [v[0], -v[2]] : [w.s[i]! + (v === c || v === e ? w.s[i + 1]! - w.s[i]! : 0), v[1]]);
+      // Krawężnik ma UV wzdłuż biegu, żeby co metr wypadała fuga między elementami.
+      const uv = (v: V3): [number, number] => (wx && mat === 'krawez' ? [w.s[i]! + (v === c || v === e ? w.s[i + 1]! - w.s[i]! : 0), 40 + (v === a || v === e ? t0 : t1) * W] : wx ? [v[0], -v[2]] : [w.s[i]! + (v === c || v === e ? w.s[i + 1]! - w.s[i]! : 0), v[1]]);
       const T = w.side > 0 ? [a, q, c, e] : [q, a, e, c];
       b.tri(mat, T[0]!, T[1]!, T[2]!, uv(T[0]!), uv(T[1]!), uv(T[2]!), col); b.tri(mat, T[0]!, T[2]!, T[3]!, uv(T[0]!), uv(T[2]!), uv(T[3]!), col);
     };
     for (let i = 0; i < w.s.length - 1; i++) {
       const red = '#b5857a', grey = '#c9c6be', split = 0.52;
-      const joint = Math.floor(w.s[i]!) % 1 === 0 ? '#c4c2bc' : '#bdbbb5';
-      strip('krawez', i, 0, 0, -w.h[i]! - 0.05, -0.034, joint, false); strip('krawez', i, 0, kb * 0.07, -0.034, -0.014, joint); strip('krawez', i, kb * 0.07, kb * 0.2, -0.014, -0.002, joint); strip('krawez', i, kb * 0.2, kb, -0.002, 0, joint);
+      const joint = '#b9b6ad', dol = Math.min(0.04, w.h[i]! * 0.4);
+      strip('krawez', i, 0, 0, -w.h[i]! - 0.05, -w.h[i]! + dol, '#7f7b70', false); if (w.h[i]! > dol + 0.04) strip('krawez', i, 0, 0, -w.h[i]! + dol, -0.034, '#aba79c', false); strip('krawez', i, 0, kb * 0.07, -0.034, -0.014, joint); strip('krawez', i, kb * 0.07, kb * 0.2, -0.014, -0.002, joint); strip('krawez', i, kb * 0.2, kb, -0.002, 0, joint);
       strip('chodnik', i, kb, split, 0, 0, w.red[i] ? red : grey); strip('chodnik', i, split, 1 - kb * 0.5, 0, 0, w.red[i]! ? red : grey);
       strip('krawez', i, 1 - kb * 0.5, 1, 0.005, 0.005, '#aaa8a2'); strip('krawez', i, 1, 1, 0.005, -w.h[i]! - 0.1, '#aaa8a2', false);
     }
