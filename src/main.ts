@@ -105,7 +105,7 @@ async function main() {
   let legenda = true; const opis = () => {
     const w: [string, string][] = legenda ? [...LEGENDA[lot ? 'ptak' : 'rower'], ['C', 'zmień widok'], ['Mysz', 'przeciągnij, żeby się rozejrzeć'], ['M', 'mapa i przenoszenie'], ['H', 'ukryj legendę']] : [['H', 'pokaż klawisze']];
     $('keys').innerHTML = w.map(([k, t]) => `<dt>${k === 'A D' ? '<kbd>A</kbd><kbd>D</kbd>' : k.split(' + ').map((x) => `<kbd>${x}</kbd>`).join('')}</dt><dd>${t}</dd>`).join('');
-    $('hud').classList.toggle('lot', lot); $('polecenia').querySelector('[data-k=KeyL]')!.textContent = lot ? 'Rower' : 'Ptak'; ($('polecenia').querySelector('[data-k=KeyR]') as HTMLButtonElement).hidden = lot;
+    for (const [k, t] of [['gaz', lot ? 'Szybciej' : 'Przyspiesz'], ['ham', lot ? 'Wolniej' : 'Hamuj']]) $('przyciski').querySelector(`[data-d=${k}]`)!.textContent = t!; $('polecenia').querySelector('[data-k=KeyL]')!.textContent = lot ? 'Rower' : 'Ptak'; ($('polecenia').querySelector('[data-k=KeyR]') as HTMLButtonElement).hidden = lot;
   };
   const lec = (v: boolean) => { if (v === lot) return; if (v) { ptak.start(bike.x, bike.y, bike.heading); ptak.dist = 0; } else { bike.heading = ptak.kurs; naDroge([ptak.x, ptak.y]); } lot = v; snap = true; opis(); };
   const pokazMape = (v: boolean) => { mapa.toggle(v, ...gdzie()); $('mapaOpis').hidden = !v; $('mapaOpis').firstElementChild!.textContent = mobile ? 'Dotknij miejsca, żeby się tam przenieść. Dwa palce przybliżają.' : 'Kliknij miejsce, żeby się tam przenieść. Kółko myszy przybliża, przeciąganie przesuwa, M zamyka.'; };
@@ -121,30 +121,31 @@ async function main() {
   const input: Input = { power: 0, front: 0, rear: 0, steer: 0, back: 0 }; let reverse = false; let bot: ((b: Bike) => Partial<Input>) | null = null;
   const on = (...k: string[]) => (k.some((c) => key.has(c)) ? 1 : 0);
   const read = (dt: number) => {
-    let st = clamp(on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft') + palce.x, -1, 1), pw = Math.max(on('KeyW', 'ArrowUp') * (key.has('ShiftLeft') ? 1 : 0.72), palce.gaz * 0.8), re = Math.max(on('KeyS', 'ArrowDown') * 0.8, on('Space'), palce.ham * 0.85), fr = Math.max(on('Space') * 0.75, palce.ham * 0.35);
+    let st = clamp(on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft') + palce.x, -1, 1), pw = Math.max(on('KeyW', 'ArrowUp') * (key.has('ShiftLeft') ? 1 : 0.72), palce.gaz, -palce.y * 0.72), re = Math.max(on('KeyS', 'ArrowDown') * 0.8, on('Space'), palce.ham * 0.85, palce.y * 0.8), fr = Math.max(on('Space') * 0.75, palce.ham * 0.35);
     const p = navigator.getGamepads?.().find((g) => g?.connected); if (p) { const x = p.axes[0] ?? 0; if (Math.abs(x) > 0.12) st = x; pw = Math.max(pw, p.buttons[7]?.value ?? 0); re = Math.max(re, p.buttons[6]?.value ?? 0); fr = Math.max(fr, p.buttons[0]?.value ?? 0); }
-    const k = 1 - Math.exp(-dt * 9); input.steer += (st - input.steer) * (1 - Math.exp(-dt * (st ? 6.5 : 9))); const down = on('KeyS', 'ArrowDown') || palce.ham; if (!down) reverse = false; if (reverse) re = fr = 0; input.back = reverse ? 1 : 0; input.power += (pw - input.power) * k; input.rear += (re - input.rear) * k; input.front += (fr - input.front) * k; if (bot) Object.assign(input, { power: 0, front: 0, rear: 0, steer: 0 }, bot(bike));
+    const k = 1 - Math.exp(-dt * 9); input.steer += (st - input.steer) * (1 - Math.exp(-dt * (st ? 6.5 : 9))); const down = on('KeyS', 'ArrowDown') || palce.ham || palce.y > 0; if (!down) reverse = false; if (reverse) re = fr = 0; input.back = reverse ? 1 : 0; input.power += (pw - input.power) * k; input.rear += (re - input.rear) * k; input.front += (fr - input.front) * k; if (bot) Object.assign(input, { power: 0, front: 0, rear: 0, steer: 0 }, bot(bike));
   };
   const eye = new THREE.Vector3(), chase = new THREE.Vector3(), look = new THREE.Vector3(), euler = new THREE.Euler(0, 0, 0, 'YXZ'); let cy = 0, sway = 0, lead = 0, snap = true;
-  // Kąt widzenia trzymany w poziomie (ok. 92°), żeby szeroki ekran nie rozciągał brzegów obrazu.
-  const kat = (poziom: number, max = 66) => Math.min(max, (Math.atan(Math.tan((poziom * Math.PI) / 360) / cam.aspect) * 360) / Math.PI);
+  // Kąt widzenia trzymany w poziomie (ok. 80°): przy szerszym domy na brzegach robią się płaskie i rozciągnięte podczas obracania.
+  const kat = (poziom: number, max = 62) => clamp((Math.atan(Math.tan((poziom * Math.PI) / 360) / cam.aspect) * 360) / Math.PI, 46, max);
   function camera(dt: number) {
     if (!drag) { const k = Math.exp(-dt * (Math.abs(bike.v) > 1 ? 1.6 : 0.2)); yaw *= k; pit *= k; }
     // W zakręcie wzrok wyprzedza koło: im ciaśniej, tym dalej patrzymy w bok.
-    if (lot) { const a = ptak.kurs - yaw, D = okiem ? -0.9 : 4.2, wDol = Math.min(0.42, Math.max(0, ptak.h - H(ptak.x, ptak.y) - 60) / 900), hh = okiem ? 0.12 : 1.25 - pit * 3 + 4.4 * Math.tan(wDol); chase.set(ptak.x - Math.sin(a) * D, ptak.h + hh, -(ptak.y - Math.cos(a) * D)); chase.y = Math.max(chase.y, H(chase.x, -chase.z) + 1); if (snap || okiem) cam.position.copy(chase); else cam.position.lerp(chase, 1 - Math.exp(-dt * 14)); cam.quaternion.setFromEuler(euler.set(-0.2 - wDol + pit + Math.atan2(ptak.wznos, ptak.v) * 0.45, -a, -ptak.przechyl * (okiem ? 0.6 : 0.25))); cam.fov = kat(88); if (snap) snapShadow = true; snap = false; cam.updateProjectionMatrix(); return; }
+    if (lot) { const a = ptak.kurs - yaw, D = okiem ? -0.9 : 4.2, wDol = Math.min(0.42, Math.max(0, ptak.h - H(ptak.x, ptak.y) - 60) / 900), hh = okiem ? 0.12 : 1.25 - pit * 3 + 4.4 * Math.tan(wDol); chase.set(ptak.x - Math.sin(a) * D, ptak.h + hh, -(ptak.y - Math.cos(a) * D)); chase.y = Math.max(chase.y, H(chase.x, -chase.z) + 1); if (snap || okiem) cam.position.copy(chase); else cam.position.lerp(chase, 1 - Math.exp(-dt * 14)); cam.quaternion.setFromEuler(euler.set(-0.2 - wDol + pit + Math.atan2(ptak.wznos, ptak.v) * 0.45, -a, -ptak.przechyl * (okiem ? 0.6 : 0.25))); cam.fov = kat(78); if (snap) snapShadow = true; snap = false; cam.updateProjectionMatrix(); return; }
     lead = snap ? 0 : lead + (clamp(bike.yaw * 0.2, -0.3, 0.3) - lead) * (1 - Math.exp(-dt * 5));
     if (first) {
-      const c = Math.sin(-bike.heading), h = Math.cos(-bike.heading); sway += (bike.lean - sway) * (1 - Math.exp(-dt * 7)); const bob = shake ? Math.sin(bike.crank * 2) * 0.007 * bike.pedalling + bike.bump * 0.45 : 0, sx = Math.sin(sway) * 1.62 + (shake ? Math.sin(bike.crank) * 0.006 * bike.pedalling : 0), up = 1.6 * Math.cos(sway) + bob, bk = 0.1;
-      eye.set(bike.x + h * sx + c * bk, bike.z + up, -bike.y - c * sx + h * bk); cam.position.copy(eye); cam.quaternion.setFromEuler(euler.set(-0.25 + pit + bike.pitch * 0.7, -bike.heading + yaw - lead, -sway * 0.55)); cam.fov = kat(92, cam.aspect < 1 ? 84 : 70);
+      const c = Math.sin(-bike.heading), h = Math.cos(-bike.heading); sway += (bike.lean - sway) * (1 - Math.exp(-dt * 7)); const bob = shake ? Math.sin(bike.crank * 2) * 0.007 * bike.pedalling + bike.bump * 0.45 : 0, sx = Math.sin(sway) * 1.62 + (shake ? Math.sin(bike.crank) * 0.006 * bike.pedalling : 0), up = 1.6 * Math.cos(sway) + bob, bk = 0.2;
+      eye.set(bike.x + h * sx + c * bk, bike.z + up, -bike.y - c * sx + h * bk); cam.position.copy(eye); cam.quaternion.setFromEuler(euler.set(-0.28 + pit + bike.pitch * 0.7, -bike.heading + yaw - lead, -sway * 0.55)); cam.fov = kat(82, cam.aspect < 1 ? 74 : 64);
     } else {
-      cy = snap ? bike.heading : cy + Math.atan2(Math.sin(bike.heading - cy), Math.cos(bike.heading - cy)) * (1 - Math.exp(-dt * 3.2)); const a = cy - yaw, D = 3.5, x = bike.x - Math.sin(a) * D, y = bike.y - Math.cos(a) * D; chase.set(x, Math.max(bike.z, H(x, y)) + 1.75 - pit, -y); if (snap) cam.position.copy(chase); else cam.position.lerp(chase, 1 - Math.exp(-dt * 10)); look.set(bike.x + Math.sin(cy) * 1.4, bike.z + 1.05, -bike.y - Math.cos(cy) * 1.4); cam.lookAt(look); cam.fov = kat(lerp(76, 84, clamp(bike.v / 11, 0, 1)), 60);
+      cy = snap ? bike.heading : cy + Math.atan2(Math.sin(bike.heading - cy), Math.cos(bike.heading - cy)) * (1 - Math.exp(-dt * 3.2)); const a = cy - yaw, D = 3.5, x = bike.x - Math.sin(a) * D, y = bike.y - Math.cos(a) * D; chase.set(x, Math.max(bike.z, H(x, y)) + 1.75 - pit, -y); if (snap) cam.position.copy(chase); else cam.position.lerp(chase, 1 - Math.exp(-dt * 10)); look.set(bike.x + Math.sin(cy) * 1.4, bike.z + 1.05, -bike.y - Math.cos(cy) * 1.4); cam.lookAt(look); cam.fov = kat(lerp(70, 77, clamp(bike.v / 11, 0, 1)), 58);
     }
     if (snap) snapShadow = true; snap = false; cam.updateProjectionMatrix();
   }
   const spd = $('speed').firstElementChild!, hs = $('street'), hl = $('left'); const co = q.ms > 2 ? [1, 2, 5] : [1, 3, 7]; let snapShadow = true, hudT = 0, acc = 0, free: { p: THREE.Vector3; t: THREE.Vector3; f: number } | null = null;
   const V = (x: number, y: number, h: number) => new THREE.Vector3(x, H(x, y) + h, -y); const intro = { p: V(-19.6, 2.2, 1.7), t: V(-6, 2.2, 3.0), f: 74 };
   function frame(dt: number) {
-    wind.value += dt; clock += dt; lights(clock); const run = playing && !mapa.open; if (run && lot) { ptak.krok(dt, { gaz: on('KeyW', 'ArrowUp') - on('KeyS', 'ArrowDown') - palce.y, skret: on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft') + palce.x, gora: on('Space') - on('ShiftLeft', 'ShiftRight') + palce.gora - palce.dol }); } else if (run) { time += dt; read(dt); acc = Math.min(acc + dt, 0.1); while (acc >= 1 / 120) { bike.step(input, 1 / 120); acc -= 1 / 120; } }
+    dopasuj();
+    wind.value += dt; clock += dt; lights(clock); const run = playing && !mapa.open; if (run && lot) { ptak.krok(dt, { gaz: on('KeyW', 'ArrowUp') - on('KeyS', 'ArrowDown') + palce.gaz - palce.ham, skret: on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft') + palce.x, gora: on('Space') - on('ShiftLeft', 'ShiftRight') + palce.y }); } else if (run) { time += dt; read(dt); acc = Math.min(acc + dt, 0.1); while (acc >= 1 / 120) { bike.step(input, 1 / 120); acc -= 1 / 120; } }
     const o = free ?? (playing ? null : intro), fp = first && !o && !lot; model.update(bike, fp, bike.dist); bocian.update(ptak, lot && !okiem);
     if (o) { cam.position.copy(o.p); cam.fov = o.f; cam.lookAt(o.t); cam.updateProjectionMatrix(); snap = true; } else camera(dt);
     // Z góry widać dalej: rzadsza mgła, szerszy pierścień wzgórz i dalsza płaszczyzna obcinania.
@@ -158,7 +159,9 @@ async function main() {
   }
   const fmt = (m: number) => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(2).replace('.', ',')} km`); let hy = 0;
   let clock = 6; const post = q.ao ? new Post(gl, q.ms, q.ao, q.cap) : null; post?.resize(); let lastFov = 0, lastAsp = 0, tick = 0;
-  const resize = () => { const W = cv.clientWidth, h = cv.clientHeight; if (!W || !h) return; gl.setSize(W, h, false); cam.aspect = W / h; cam.updateProjectionMatrix(); post?.resize(); }; addEventListener('resize', resize);
+  // Rozmiar sprawdzany w każdej klatce: panel, obrót ekranu, inny monitor albo zmiana okna w trakcie wczytywania nie zawsze dają zdarzenie resize.
+  let sc = 1, rozmiar = '';
+  const dopasuj = () => { const W = cv.clientWidth, h = cv.clientHeight, r = `${W} ${h} ${devicePixelRatio}`; if (!W || !h || r === rozmiar) return; rozmiar = r; gl.setPixelRatio(Math.min(devicePixelRatio, q.px) * (post ? 1 : sc)); gl.setSize(W, h, false); cam.aspect = W / h; cam.updateProjectionMatrix(); post?.resize(); snapShadow = true; };
   const go = $('go') as HTMLButtonElement;
   go.onclick = () => { start(); snap = true; bike.dist = 0; time = 0; ustawCel(null); go.blur(); $('start').hidden = true; $('hud').classList.add('on'); playing = true; lot = false; opis(); };
   ($('lec') as HTMLButtonElement).onclick = () => { go.click(); lec(true); };
@@ -172,7 +175,7 @@ async function main() {
   frame(0.016);
   $('msg').textContent = 'Ruszasz spod Domu Ludowego. Wybierz, jak zwiedzasz.'; go.disabled = false; ($('lec') as HTMLButtonElement).disabled = false; go.focus(); opis();
   // Rozdzielczość dopasowuje się do sprzętu: w dół po sekundzie za wolnych klatek, w górę ostrożnie po dłuższym spokoju.
-  let sc = 1, sumT = 0, cnt = 0, calm = 0, wait = 6, proba = 0, spokoj = 0; const setScale = (v: number) => { sc = clamp(v, 0.8, 1); if (post) { post.scale = sc; post.resize(); } else gl.setPixelRatio(Math.min(devicePixelRatio, q.px) * sc); };
+  let sumT = 0, cnt = 0, calm = 0, wait = 6, proba = 0, spokoj = 0; const setScale = (v: number) => { sc = clamp(v, 0.8, 1); if (post) { post.scale = sc; post.resize(); } else gl.setPixelRatio(Math.min(devicePixelRatio, q.px) * sc); };
   const adapt = (ms: number) => { if (ms > 90 || !playing) { sumT = cnt = 0; return; } sumT += ms; if (++cnt < 60) return; const a = sumT / cnt; sumT = cnt = 0;
     // Mniej pikseli ma sens tylko wtedy, gdy naprawdę przyspiesza; inaczej wraca pełna ostrość.
     if (proba) { if (a > proba * 0.95) { setScale(1); spokoj = 45; } proba = 0; return; } if (spokoj > 0) { spokoj--; return; }
