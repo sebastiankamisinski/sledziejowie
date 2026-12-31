@@ -1,0 +1,949 @@
+{
+ "way/328490855": {
+  "nazwa": "Dom Ludowy",
+  "kolor": "#ecd9a0",
+  "cokol": "#a8947a",
+  "okap": 5.9,
+  "pietra": 2,
+  "dach": {
+   "pokrycie": "dachowka",
+   "kolor": "#c9623c",
+   "kat": 32,
+   "bryly": [
+    {
+     "u0": 0.05,
+     "u1": 1,
+     "v0": 0.13,
+     "v1": 0.86,
+     "typ": "kopertowy",
+     "kalenica": "v"
+    },
+    {
+     "u0": 0,
+     "u1": 0.98,
+     "v0": 0.655,
+     "v1": 1,
+     "typ": "dwuspadowy",
+     "kalenica": "u"
+    },
+    {
+     "u0": 0,
+     "u1": 1,
+     "v0": 0,
+     "v1": 0.255,
+     "typ": "dwuspadowy",
+     "kalenica": "u"
+    },
+    {
+     "u0": 0.45,
+     "u1": 1,
+     "v0": 0.36,
+     "v1": 0.6,
+     "typ": "dwuspadowy",
+     "kalenica": "u"
+    }
+   ]
+  },
+  "szyld": "DOM LUDOWY",
+  "przod": 274,
+  "front": [
+   [
+    "o",
+    0.06666666666666662,
+    1.2,
+    0.8,
+    1.4
+   ],
+   [
+    "o",
+    0.27037037037037037,
+    1.4,
+    0.8,
+    1.4
+   ],
+   [
+    "o",
+    0.10370370370370366,
+    0.9,
+    3.6,
+    1.2
+   ],
+   [
+    "o",
+    0.2222222222222222,
+    0.9,
+    3.6,
+    1.2
+   ],
+   [
+    "o",
+    0.3925925925925926,
+    1.1,
+    0.8,
+    1.4
+   ],
+   [
+    "o",
+    0.45925925925925926,
+    1.1,
+    0.8,
+    1.4
+   ],
+   [
+    "d",
+    0.5703703703703704,
+    2.1,
+    0,
+    2.35
+   ],
+   [
+    "o",
+    0.7037037037037037,
+    1.2,
+    0.8,
+    1.4
+   ],
+   [
+    "o",
+    0.8814814814814814,
+    1.9,
+    0.8,
+    1.4
+   ],
+   [
+    "o",
+    0.8370370370370371,
+    0.9,
+    3.6,
+    1.2
+   ],
+   [
+    "o",
+    0.9333333333333333,
+    0.9,
+    3.6,
+    1.2
+   ]
+  ]
+ },
+ "dod/przybudowka-623": {
+  "kolor": "#e6e4dc",
+  "okap": 2.9,
+  "pietra": 1,
+  "okna": false,
+  "dach": {
+   "typ": "plaski",
+   "kolor": "#dcdfe0"
+  }
+ },
+ "dod/szkola-poludnie": {
+  "nazwa": "Szkoła",
+  "kolor": "#ddd2b6",
+  "okap": 7.4,
+  "pietra": 2,
+  "duzeOkna": true,
+  "numer": "Śledziejowice 203",
+  "lizeny": "#d9a066",
+  "dach": {
+   "typ": "kopertowy",
+   "pokrycie": "blacha",
+   "kolor": "#6d4f47",
+   "kat": 27
+  },
+  "pv": true,
+  "przod": 272,
+  "front": [
+   [
+    "o",
+    0.93,
+    1.1,
+    4.4,
+    1.4
+   ]
+  ],
+  "boki": [
+   [
+    2,
+    [
+     [
+      "o",
+      0.86,
+      1,
+      0.9,
+      1.3
+     ],
+     [
+      "o",
+      0.62,
+      1.9,
+      4.4,
+      1.5
+     ],
+     [
+      "o",
+      0.8,
+      1.4,
+      4.4,
+      1.5
+     ]
+    ]
+   ]
+  ]
+ },
+ "way/328491248": {
+  "kolor": "#dcb566",
+  "okap": 3.4,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "u",
+   "pokrycie": "dachowka",
+   "kolor": "#5c3a36",
+   "kat": 42
+  },
+  "facjatka": true
+ },
+ "way/328490991": {
+  "kolor": "#dcb566",
+  "okap": 3.1,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "v",
+   "pokrycie": "dachowka",
+   "kolor": "#5f3d38",
+   "kat": 38
+  }
+ },
+ "way/328490978": {
+  "kolor": "#d9b9b6",
+  "okap": 4,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "u",
+   "pokrycie": "dachowka",
+   "kolor": "#7a2f35",
+   "kat": 42
+  },
+  "facjatka": true
+ },
+ "way/328491789": {
+  "kolor": "#e9e7e0",
+  "okap": 3.6,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "v",
+   "pokrycie": "dachowka",
+   "kolor": "#742c34",
+   "kat": 40
+  }
+ },
+ "dod/76a-garaz": {
+  "kolor": "#e4dfd2",
+  "okap": 2.8,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "u",
+   "pokrycie": "blacha",
+   "kolor": "#b8644e",
+   "kat": 24
+  }
+ },
+ "dod/76-altana": {
+  "kolor": "#8a6a4a",
+  "okap": 2.4,
+  "pietra": 1,
+  "okna": false,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "v",
+   "pokrycie": "blacha",
+   "kolor": "#8a4038",
+   "kat": 24
+  }
+ },
+ "way/328491520": {
+  "kolor": "#e6dfcf",
+  "okap": 3.8,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "u",
+   "pokrycie": "dachowka",
+   "kolor": "#6b4a46",
+   "kat": 40
+  }
+ },
+ "dod/317-garaz": {
+  "kolor": "#dcd6c8",
+  "okap": 2.8,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "v",
+   "pokrycie": "dachowka",
+   "kolor": "#6b4a46",
+   "kat": 34
+  }
+ },
+ "dod/56": {
+  "numer": "Śledziejowice 56",
+  "kolor": "#dedcd6",
+  "okap": 3.8,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "blacha",
+   "kolor": "#3b4148",
+   "kat": 40
+  }
+ },
+ "way/328491255": {
+  "kolor": "#cfa471",
+  "okap": 6.2,
+  "pietra": 2,
+  "dach": {
+   "typ": "plaski",
+   "kolor": "#9fb6c0"
+  }
+ },
+ "way/328490815": {
+  "kolor": "#e3d6bd",
+  "okap": 3.6,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "blacha",
+   "kolor": "#a5483f",
+   "kat": 32
+  }
+ },
+ "way/328491704": {
+  "kolor": "#efece4",
+  "okap": 4.2,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "v",
+   "pokrycie": "dachowka",
+   "kolor": "#4d3b36",
+   "kat": 36
+  }
+ },
+ "way/328491140": {
+  "kolor": "#e9e5dc",
+  "okap": 3.2,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "v",
+   "pokrycie": "dachowka",
+   "kolor": "#37312f",
+   "kat": 34
+  },
+  "pv": true
+ },
+ "way/328491162": {
+  "nazwa": "Biedronka"
+ },
+ "way/328491898": {
+  "kolor": "#c4b992",
+  "okap": 5.9,
+  "pietra": 2,
+  "cokol": "#6d6a62",
+  "balkon": true,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#3b3b3c",
+   "kat": 36
+  }
+ },
+ "way/328491842": {
+  "kolor": "#d8d9c8",
+  "okap": 3.9,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#4d5a50",
+   "kat": 44
+  }
+ },
+ "way/328491555": {
+  "kolor": "#e9dfc0",
+  "okap": 8.6,
+  "pietra": 3,
+  "balkon": true,
+  "dach": {
+   "typ": "kopertowy",
+   "pokrycie": "dachowka",
+   "kolor": "#6a2c2c",
+   "kat": 32
+  },
+  "jedna": true
+ },
+ "way/328490899": {
+  "kolor": "#dfe0de",
+  "okap": 3.8,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "blacha",
+   "kolor": "#33363a",
+   "kat": 36
+  }
+ },
+ "way/328491231": {
+  "kolor": "#e9e7df",
+  "okap": 3.8,
+  "pietra": 1,
+  "facjatka": true,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#37393c",
+   "kat": 42
+  }
+ },
+ "way/328491723": {
+  "kolor": "#dcd3bd",
+  "okap": 3.6,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#6d4636",
+   "kat": 38
+  }
+ },
+ "way/328491187": {
+  "kolor": "#e0d6c2",
+  "okap": 5.6,
+  "pietra": 2,
+  "dach": {
+   "typ": "kopertowy",
+   "pokrycie": "dachowka",
+   "kolor": "#54453e",
+   "kat": 32
+  }
+ },
+ "way/328491188": {
+  "kolor": "#d5cfc2",
+  "okap": 3,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "blacha",
+   "kolor": "#5a4a42",
+   "kat": 22
+  }
+ },
+ "way/1095545719": {
+  "kolor": "#d9d4c6",
+  "okap": 4.2,
+  "pietra": 1,
+  "facjatka": true,
+  "pv": true,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "u",
+   "pokrycie": "dachowka",
+   "kolor": "#4a3d38",
+   "kat": 40
+  }
+ },
+ "way/328491762": {
+  "kolor": "#b9bbb6",
+  "okap": 4.4,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "blacha",
+   "kolor": "#6b7275",
+   "kat": 14
+  }
+ },
+ "way/328491447": {
+  "kolor": "#ded5c2",
+  "okap": 3.6,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "blacha",
+   "kolor": "#59483f",
+   "kat": 30
+  }
+ },
+ "way/1585593475": {
+  "kolor": "#e2ddd0",
+  "okap": 5.8,
+  "pietra": 2,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "blacha",
+   "kolor": "#3d4043",
+   "kat": 30
+  }
+ },
+ "way/1585593476": {
+  "kolor": "#e2ddd0",
+  "okap": 5.8,
+  "pietra": 2,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "blacha",
+   "kolor": "#3d4043",
+   "kat": 30
+  }
+ },
+ "way/328491494": {
+  "kolor": "#d9cdb0",
+  "okap": 5.4,
+  "pietra": 2,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "blacha",
+   "kolor": "#4b4d4e",
+   "kat": 26
+  }
+ },
+ "way/328491377": {
+  "kolor": "#ddd9ce",
+  "okap": 5.7,
+  "pietra": 2,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#8a4132",
+   "kat": 30
+  }
+ },
+ "way/328490830": {
+  "kolor": "#e2dccb",
+  "okap": 5.6,
+  "pietra": 2,
+  "balkon": true,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#a5472f",
+   "kat": 30
+  }
+ },
+ "way/328490972": {
+  "kolor": "#c98a63",
+  "okap": 5.6,
+  "pietra": 2,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#6b3a30",
+   "kat": 34
+  }
+ },
+ "way/328491466": {
+  "kolor": "#e4dccb",
+  "okap": 3.7,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#4c4440",
+   "kat": 40
+  }
+ },
+ "way/328491460": {
+  "kolor": "#dedacf",
+  "okap": 3.7,
+  "pietra": 1,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#5a3f36",
+   "kat": 38
+  }
+ },
+ "way/328491052": {
+  "kolor": "#e8e3d6",
+  "okap": 5.6,
+  "pietra": 2,
+  "dach": {
+   "typ": "dwuspadowy",
+   "pokrycie": "dachowka",
+   "kolor": "#3a3c3f",
+   "kat": 34
+  }
+ },
+ "way/328490959": {
+  "kolor": "#e4dfd3",
+  "okap": 5.4,
+  "pietra": 2,
+  "dach": {
+   "typ": "kopertowy",
+   "pokrycie": "dachowka",
+   "kolor": "#5b4038",
+   "kat": 32
+  }
+ },
+ "way/367965805": {
+  "nazwa": "Dwór Niedzielskich",
+  "kolor": "#efe6cf",
+  "cokol": "#b9ae97",
+  "okap": 5.6,
+  "podloga": 1.15,
+  "kondygnacje": 1,
+  "okno": [
+   1.15,
+   2.05,
+   0.95
+  ],
+  "balkon": false,
+  "pv": false,
+  "rynna": "#7a4a38",
+  "rama": "#f3f0e6",
+  "dach": {
+   "typ": "kopertowy",
+   "kalenica": "v",
+   "pokrycie": "dachowka",
+   "kolor": "#a8523a",
+   "kat": 38,
+   "bryly": [
+    {
+     "u0": 0,
+     "u1": 1,
+     "v0": 0,
+     "v1": 1,
+     "typ": "kopertowy",
+     "kalenica": "v"
+    }
+   ]
+  }
+ },
+ "way/394746550": {
+  "nazwa": "Dwór, oficyna",
+  "kolor": "#e9dfc6",
+  "pokrycie": "dachowka",
+  "balkon": false,
+  "pv": false
+ },
+ "way/394746071": {
+  "nazwa": "Folwark, stodoła z kieratem",
+  "kolor": "#d3c6ac",
+  "pokrycie": "dachowka",
+  "balkon": false,
+  "pv": false
+ },
+ "way/394746554": {
+  "nazwa": "Folwark",
+  "kolor": "#d9ccb2",
+  "pokrycie": "dachowka",
+  "balkon": false,
+  "pv": false
+ },
+ "way/394746580": {
+  "nazwa": "Folwark",
+  "kolor": "#ddd0b6",
+  "pokrycie": "dachowka",
+  "balkon": false,
+  "pv": false
+ },
+ "way/394746591": {
+  "nazwa": "Folwark",
+  "kolor": "#d6c9af",
+  "pokrycie": "dachowka",
+  "balkon": false,
+  "pv": false
+ },
+ "way/394746160": {
+  "nazwa": "Folwark, stajnia",
+  "kolor": "#cfc4ae",
+  "pokrycie": "blacha",
+  "balkon": false,
+  "pv": false
+ },
+ "way/214481181": {
+  "nazwa": "Kościół w Czarnochowicach",
+  "kolor": "#efe8d8",
+  "okap": 5.5,
+  "okna": false,
+  "balkon": false,
+  "pv": false,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "u",
+   "pokrycie": "dachowka",
+   "kolor": "#a4493a",
+   "kat": 37,
+   "bryly": [
+    {
+     "u0": 0,
+     "u1": 1,
+     "v0": 0,
+     "v1": 1,
+     "typ": "dwuspadowy",
+     "kalenica": "u"
+    }
+   ]
+  }
+ },
+ "way/203696347": {
+  "nazwa": "Kościół w Strumianach",
+  "kolor": "#efece2",
+  "okap": 5.2,
+  "okna": false,
+  "balkon": false,
+  "pv": false,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "u",
+   "pokrycie": "blacha",
+   "kolor": "#98a3a8",
+   "kat": 40,
+   "bryly": [
+    {
+     "u0": 0,
+     "u1": 1,
+     "v0": 0,
+     "v1": 1,
+     "typ": "dwuspadowy",
+     "kalenica": "u"
+    }
+   ]
+  }
+ },
+ "way/319262697": {
+  "nazwa": "Kaplica w Zabawie",
+  "kolor": "#efe8d8",
+  "okap": 3.7,
+  "okna": false,
+  "balkon": false,
+  "pv": false,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "u",
+   "pokrycie": "dachowka",
+   "kolor": "#8a4c40",
+   "kat": 44
+  },
+  "jedna": true
+ },
+ "way/203696346": {
+  "nazwa": "Kaplica cmentarna",
+  "kolor": "#efece2",
+  "okap": 3.4,
+  "okna": false,
+  "balkon": false,
+  "pv": false,
+  "dach": {
+   "typ": "dwuspadowy",
+   "kalenica": "u",
+   "pokrycie": "blacha",
+   "kolor": "#5a5660",
+   "kat": 38
+  },
+  "jedna": true
+ },
+ "way/336153598": {
+  "nazwa": "OSP i dom kultury w Czarnochowicach",
+  "kolor": "#ead9b0",
+  "okap": 7.6,
+  "balkon": false,
+  "pv": false,
+  "dach": {
+   "typ": "kopertowy",
+   "kalenica": "v",
+   "pokrycie": "blacha",
+   "kolor": "#6d5450",
+   "kat": 32
+  },
+  "jedna": true
+ },
+ "way/328491487": {
+  "nazwa": "OSP Kokotów i przedszkole Puchatek"
+ },
+ "way/328491772": {
+  "nazwa": "Carrefour Express"
+ },
+ "way/777349532": {
+  "nazwa": "Delikatesy Kropka"
+ },
+ "way/969306452": {
+  "nazwa": "Przedszkole Alladyn",
+  "kolor": "#ecebe6",
+  "cokol": "#b9b4aa",
+  "okap": 4.15,
+  "podloga": 0.15,
+  "kondygnacje": 1,
+  "okno": [
+   1.7,
+   1.7,
+   0.8
+  ],
+  "rama": "#f4f4f2",
+  "balkon": false,
+  "pv": false,
+  "facjatka": false,
+  "ganek": false,
+  "rynna": "#4c3a30",
+  "dach": {
+   "typ": "kopertowy",
+   "pokrycie": "dachowka",
+   "kolor": "#6a4a3a",
+   "kat": 30
+  }
+ },
+ "dod/szkola-lacznik": {
+  "kolor": "#d8c9ac",
+  "okap": 6.2,
+  "pietra": 2,
+  "przod": 273,
+  "front": [
+   [
+    "d",
+    0.17,
+    1.1,
+    0,
+    2.15
+   ],
+   [
+    "o",
+    0.55,
+    0.9,
+    0.9,
+    1.2
+   ],
+   [
+    "o",
+    0.55,
+    0.9,
+    3.9,
+    1.3
+   ]
+  ],
+  "dach": {
+   "typ": "kopertowy",
+   "pokrycie": "dachowka",
+   "kolor": "#6b4a42",
+   "kat": 26
+  }
+ },
+ "dod/przedszkole": {
+  "nazwa": "Przedszkole",
+  "kolor": "#c9a49a",
+  "cokol": "#a87768",
+  "okap": 3.2,
+  "pietra": 1,
+  "przod": 272,
+  "front": [
+   [
+    "o",
+    0.2,
+    1.3,
+    0.8,
+    1.4
+   ],
+   [
+    "o",
+    0.6,
+    1.5,
+    0.8,
+    1.4
+   ]
+  ],
+  "rama": "#f4f3ee",
+  "rynna": "#9c3a30",
+  "dach": {
+   "typ": "kopertowy",
+   "pokrycie": "dachowka",
+   "kolor": "#7f3d38",
+   "kat": 27
+  }
+ },
+ "way/863343736": {
+  "nazwa": "Żłobek Samorządowy"
+ },
+ "way/1272082097": {
+  "nazwa": "Grottgera 6"
+ },
+ "way/301556709": {
+  "nazwa": "Przedszkole w Strumianach",
+  "kolor": "#e2a65a",
+  "cokol": "#8f867a",
+  "rama": "#f4f4f2",
+  "balkon": false,
+  "pv": false,
+  "duzeOkna": true,
+  "dach": {
+   "typ": "kopertowy",
+   "pokrycie": "dachowka",
+   "kolor": "#a5452f",
+   "kat": 30
+  },
+  "jedna": true
+ },
+ "way/394757766": {
+  "kolor": "#d6d6d3",
+  "dachKolor": "#8e4a3f",
+  "pokrycie": "blacha",
+  "rama": "#f4f4f2"
+ },
+ "way/863343733": {
+  "kolor": "#d6d6d3",
+  "dachKolor": "#8e4a3f",
+  "pokrycie": "blacha",
+  "rama": "#f4f4f2",
+  "jedna": true
+ },
+ "way/670316524": {
+  "jedna": true
+ },
+ "way/336153502": {
+  "jedna": true
+ },
+ "way/328481636": {
+  "jedna": true
+ },
+ "way/319262517": {
+  "jedna": true
+ },
+ "way/394757732": {
+  "jedna": true
+ },
+ "way/953189124": {
+  "jedna": true
+ },
+ "way/394746892": {
+  "jedna": true
+ },
+ "way/301556453": {
+  "jedna": true
+ },
+ "way/319329643": {
+  "jedna": true
+ },
+ "way/394732138": {
+  "jedna": true
+ },
+ "way/394737698": {
+  "jedna": true
+ },
+ "way/301554372": {
+  "jedna": true
+ },
+ "way/394746007": {
+  "jedna": true
+ },
+ "way/319262658": {
+  "jedna": true
+ },
+ "way/328491746": {
+  "jedna": true
+ },
+ "way/319262644": {
+  "jedna": true
+ }
+}
