@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Śledziejowice</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/src/ui/game.css"></head>
+<body><canvas id="gl"></canvas>
+<div id="hud"><div id="info"><div id="street"></div><div id="left"></div></div><canvas id="mini"></canvas><div id="speed"><b>0</b><span>km/h</span></div>
+<div id="polecenia"><button data-k="KeyL">Ptak</button><button data-k="KeyM">Mapa</button><button data-k="KeyC">Widok</button><button data-k="KeyR">Na drogę</button></div>
+<dl id="keys"></dl>
+<div id="dotyk"><div id="ster"><i></i></div><div id="przyciski"><button data-d="gora" class="lot">W górę</button><button data-d="dol" class="lot">W dół</button><button data-d="ham" class="jazda">Hamuj</button><button data-d="gaz" class="jazda">Pedałuj</button></div></div></div>
+<div id="meta" hidden></div>
+<canvas id="mapa" hidden></canvas><div id="mapaOpis" hidden><span></span><button id="mapaZamknij">Zamknij</button></div>
+<div id="attr">© autorzy OpenStreetMap · wysokości i ortofotomapa: GUGiK · detale wg zdjęć Mapillary (blix95, edc22, CC BY-SA)</div>
+<section id="start"><div><h1>Śledziejowice</h1><p id="msg">Wczytuję mapę…</p><div class="row"><button id="go" disabled>Rower</button><button id="lec" disabled>Ptak</button></div></div></section>
+<script type="module" src="/src/main.ts"></script></body></html>

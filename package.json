@@ -1,0 +1,27 @@
+{
+  "name": "sledziejowice-rower",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "dane:przygotuj": "node scripts/prepare-osm.mjs",
+    "dane:kontrola": "node scripts/fetch-osm.mjs",
+    "dane:pobierz": "node scripts/fetch-wcs.mjs nmt && node scripts/fetch-nmpt.mjs",
+    "dane:ogrodzenia": "vite build --ssr scripts/ogrodzenia.ts --outDir node_modules/.ogrodzenia --logLevel error && node node_modules/.ogrodzenia/ogrodzenia.js",
+    "dane:elewacje": "vite build --ssr scripts/kontrola-elewacji.ts --outDir node_modules/.podglad --logLevel error && node node_modules/.podglad/kontrola-elewacji.js",
+    "dane:podglad": "vite build --ssr scripts/podglad-orto.ts --outDir node_modules/.podglad --logLevel error && node node_modules/.podglad/podglad-orto.js",
+    "dane:pomiary": "vite build --ssr scripts/pomiary.ts --outDir node_modules/.pomiary --logLevel error && node node_modules/.pomiary/pomiary.js"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+.claude
+# surowe dane do pomiarów (273 MB), do pobrania skryptami dane:*
+/data
+# notatki robocze, zostają na komputerze
+domy-notatki.json
+ASSUMPTIONS.md
+zrzuty
+public/data/orto.jpg
+public/data/orto.json

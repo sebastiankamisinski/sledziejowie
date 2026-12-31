@@ -1,0 +1,224 @@
+{
+ "opis": "Poprawki chodników z OSM według ortofotomapy GUGiK 2025 (10 cm). utnij: zostają tylko punkty z y w podanym zakresie; dodaj: chodnik wzdłuż drogi, bok -1 = lewy, y od-do w metrach. Niedzielskich od Europejskiej do Świętego Jana: według zdjęć z ulicy z sierpnia 2026. Pozostałe odcinki Niedzielskich i Czarnochowska: strona, zasięg i zatoka według zdjęć z ulicy z sierpnia 2026 (linie z OSM leżały do 3 m od krawężnika).",
+ "utnij": {
+  "way/722226373": [
+   -27,
+   400
+  ]
+ },
+ "dodaj": [
+  {
+   "droga": "way/120510752",
+   "bok": -1,
+   "od": -330,
+   "do": -104,
+   "szer": 2
+  },
+  {
+   "droga": "way/233663248",
+   "bok": -1,
+   "od": -345,
+   "do": -302,
+   "szer": 2,
+   "xod": 60
+  },
+  {
+   "droga": "way/233663248",
+   "bok": -1,
+   "od": -566,
+   "do": -345,
+   "szer": 2
+  },
+  {
+   "droga": "way/233663248",
+   "bok": 1,
+   "od": -581,
+   "do": -552,
+   "szer": 1.8
+  },
+  {
+   "droga": "way/233663248",
+   "bok": 1,
+   "od": -552,
+   "do": -527,
+   "szer": 2.4,
+   "zatoka": true
+  },
+  {
+   "droga": "way/233663248",
+   "bok": 1,
+   "od": -552,
+   "do": -527,
+   "szer": 1.8,
+   "odsun": 2.4
+  },
+  {
+   "droga": "way/233663248",
+   "bok": -1,
+   "od": -960,
+   "do": -609,
+   "szer": 2
+  },
+  {
+   "droga": "way/233663248",
+   "bok": -1,
+   "od": -618,
+   "do": -583,
+   "szer": 1.8,
+   "zatoka": true
+  },
+  {
+   "droga": "way/233663248",
+   "bok": -1,
+   "od": -618,
+   "do": -583,
+   "szer": 2,
+   "odsun": 1.8
+  },
+  {
+   "droga": "way/233663248",
+   "bok": -1,
+   "od": -588,
+   "do": -575,
+   "szer": 2
+  },
+  {
+   "droga": "way/233663248",
+   "bok": 1,
+   "od": -1001,
+   "do": -912,
+   "szer": 2
+  },
+  {
+   "droga": "way/1075715919",
+   "bok": 1,
+   "od": -1146,
+   "do": -1001,
+   "szer": 2
+  },
+  {
+   "droga": "way/1205402867",
+   "bok": 1,
+   "od": -264,
+   "do": 284,
+   "szer": 2
+  },
+  {
+   "droga": "way/1205402867",
+   "bok": -1,
+   "od": 133,
+   "do": 282,
+   "szer": 1.8
+  },
+  {
+   "droga": "way/174265550",
+   "bok": -1,
+   "od": 383,
+   "do": 428,
+   "szer": 1.8
+  },
+  {
+   "droga": "way/174265364",
+   "bok": -1,
+   "od": -313,
+   "do": -287,
+   "szer": 3,
+   "zatoka": true
+  },
+  {
+   "droga": "way/1571614672",
+   "bok": 1,
+   "od": -1735,
+   "do": -1700,
+   "xod": 330,
+   "szer": 2.8,
+   "zatoka": true,
+   "rodzaj": "szara",
+   "linia": true
+  },
+  {
+   "droga": "way/1504714197",
+   "bok": 1,
+   "od": 12,
+   "do": 42,
+   "xod": -1480,
+   "szer": 3,
+   "zatoka": true,
+   "rodzaj": "asfalt",
+   "linia": true
+  },
+  {
+   "droga": "way/1571614672",
+   "bok": -1,
+   "s": [
+    1768,
+    1806
+   ],
+   "szer": 2.8,
+   "zatoka": true,
+   "linia": true
+  },
+  {
+   "droga": "way/1571614672",
+   "bok": 1,
+   "s": [
+    3158,
+    3194
+   ],
+   "szer": 3,
+   "zatoka": true,
+   "rodzaj": "szara"
+  },
+  {
+   "droga": "way/1504714197",
+   "bok": -1,
+   "s": [
+    136,
+    186
+   ],
+   "szer": 3,
+   "zatoka": true,
+   "rodzaj": "asfalt",
+   "linia": true
+  },
+  {
+   "droga": "way/55694744",
+   "bok": -1,
+   "s": [
+    446,
+    500
+   ],
+   "szer": 2.6,
+   "zatoka": true,
+   "rodzaj": "szara"
+  },
+  {
+   "droga": "way/174265286",
+   "bok": 1,
+   "s": [
+    570,
+    612
+   ],
+   "szer": 2.4,
+   "zatoka": true
+  },
+  {
+   "droga": "way/1495735399",
+   "bok": 1,
+   "s": [
+    118,
+    160
+   ],
+   "szer": 2,
+   "zatoka": true,
+   "rodzaj": "asfalt"
+  }
+ ],
+ "usun": [
+  "way/722226596",
+  "way/1435934097",
+  "way/1435934095",
+  "way/1304904043",
+  "way/1358011351"
+ ]
+}
